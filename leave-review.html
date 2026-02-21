@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leave a Review · Sherry's Hair Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: radial-gradient(circle at top, rgba(249, 213, 229, 0.8), transparent 45%), #f8eee4;
+        color: #7b3f61;
+      }
+      .star-rating {
+        display: inline-flex;
+        gap: 0.25rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      .star {
+        position: relative;
+        width: 2.5rem;
+        height: 2.5rem;
+        display: inline-block;
+      }
+      .star-half {
+        position: absolute;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .star-half.left {
+        left: 0;
+      }
+      .star-half.right {
+        right: 0;
+      }
+      .star svg {
+        width: 100%;
+        height: 100%;
+        fill: #d1d5db;
+        transition: fill 0.2s ease;
+      }
+      .star.filled svg {
+        fill: #d4af37;
+      }
+      .star.half-filled .star-half.left svg {
+        fill: #d4af37;
+      }
+      .star:hover svg {
+        fill: #d4af37;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <div class="max-w-5xl mx-auto px-6 py-16">
+      <header class="space-y-4 text-center">
+        <p class="text-sm uppercase tracking-[0.4em] text-rosewood/60">Reviews</p>
+        <h1 class="font-playfair text-4xl text-rosewood">Share your experience with Sherry</h1>
+        <p class="text-rosewood/80 max-w-2xl mx-auto">
+          Every review keeps the studio guided toward thoughtful care. Filter the live list below, see all the
+          latest reflections, and add your own voice.
+        </p>
+        <a
+          href="index.html#reviews"
+          class="text-xs uppercase tracking-[0.4em] text-rosewood/80 hover:text-rosewood/100 transition"
+        >
+          Back to main page
+        </a>
+      </header>
+
+      <section class="mt-12 bg-white/90 rounded-[32px] p-8 shadow-[0_25px_60px_rgba(123,63,97,0.15)] space-y-6">
+        <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.4em] text-rosewood/70">
+          <button
+            class="filter-btn rounded-full border px-4 py-2 text-rosewood/80 border-rosewood/30 bg-rosewood/10"
+            data-filter="all"
+          >
+            All ratings
+          </button>
+          <button
+            class="filter-btn rounded-full border px-4 py-2 text-rosewood/80 border-rosewood/30 bg-transparent"
+            data-filter="5"
+          >
+            5 stars
+          </button>
+          <button
+            class="filter-btn rounded-full border px-4 py-2 text-rosewood/80 border-rosewood/30 bg-transparent"
+            data-filter="4"
+          >
+            4★+
+          </button>
+        </div>
+        <div class="grid gap-6" id="review-list">
+          <article
+            class="rounded-3xl border border-rosewood/20 bg-rosewood/5 p-6 space-y-3"
+            data-stars="5"
+          >
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>5 stars</span>
+              <span>Fresh</span>
+            </div>
+            <p class="text-lg text-rosewood/80">
+              “Every visit feels like a mini retreat. My hair finally matches how I feel inside.”
+            </p>
+            <p class="text-sm uppercase tracking-[0.3em] text-rosewood/70">— Aria</p>
+          </article>
+          <article
+            class="rounded-3xl border border-rosewood/20 bg-rosewood/5 p-6 space-y-3"
+            data-stars="5"
+          >
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>5 stars</span>
+              <span>Trusted</span>
+            </div>
+            <p class="text-lg text-rosewood/80">
+              “Soft, dimensional color that lasts. She listens before she touches a strand.”
+            </p>
+            <p class="text-sm uppercase tracking-[0.3em] text-rosewood/70">— Marisol</p>
+          </article>
+          <article
+            class="rounded-3xl border border-rosewood/20 bg-rosewood/5 p-6 space-y-3"
+            data-stars="4"
+          >
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>4 stars</span>
+              <span>Favorite</span>
+            </div>
+            <p class="text-lg text-rosewood/80">“Booking is effortless and the vibe is always romantic. My go-to stylist.”</p>
+            <p class="text-sm uppercase tracking-[0.3em] text-rosewood/70">— Delilah</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mt-12 bg-white/90 rounded-[32px] p-8 shadow-[0_25px_60px_rgba(123,63,97,0.15)] space-y-6">
+        <header class="space-y-2">
+          <p class="text-xs uppercase tracking-[0.4em] text-rosewood/60">Share yours</p>
+          <h2 class="text-2xl font-playfair text-rosewood">Add a review</h2>
+        </header>
+        <form class="space-y-4" id="review-form">
+          <div class="space-y-1">
+            <label for="name" class="text-xs uppercase tracking-[0.3em] text-rosewood/70">Name</label>
+            <input
+              id="name"
+              name="name"
+              class="w-full rounded-2xl border border-rosewood/30 px-4 py-3 text-sm focus:border-rosewood focus:outline-none"
+              placeholder="First name or nickname"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="text-xs uppercase tracking-[0.3em] text-rosewood/70">Rating</label>
+            <div class="flex items-center gap-4">
+              <div class="star-rating" id="star-rating">
+                <div class="star" data-star="1">
+                  <div class="star-half left" data-value="0.5"></div>
+                  <div class="star-half right" data-value="1"></div>
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div class="star" data-star="2">
+                  <div class="star-half left" data-value="1.5"></div>
+                  <div class="star-half right" data-value="2"></div>
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div class="star" data-star="3">
+                  <div class="star-half left" data-value="2.5"></div>
+                  <div class="star-half right" data-value="3"></div>
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div class="star" data-star="4">
+                  <div class="star-half left" data-value="3.5"></div>
+                  <div class="star-half right" data-value="4"></div>
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div class="star" data-star="5">
+                  <div class="star-half left" data-value="4.5"></div>
+                  <div class="star-half right" data-value="5"></div>
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+              </div>
+              <span id="rating-display" class="text-sm text-rosewood/70">Select a rating</span>
+            </div>
+            <input type="hidden" id="rating" name="rating" value="" required />
+          </div>
+          <div class="space-y-1">
+            <label for="message" class="text-xs uppercase tracking-[0.3em] text-rosewood/70">Review</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              class="w-full rounded-2xl border border-rosewood/30 px-4 py-3 text-sm focus:border-rosewood focus:outline-none"
+              placeholder="Tell us about your experience."
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full rounded-full bg-rosewood px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white shadow floating shadow-rosewood/30 transition hover:-translate-y-1"
+            style="background-color: #7b3f61; color: #ffffff;"
+          >
+            Share review
+          </button>
+        </form>
+        <p class="text-xs uppercase tracking-[0.3em] text-rosewood/60">This form is for display only—connect with the studio for reservations.</p>
+      </section>
+    </div>
+
+    <script>
+      // Star rating system
+      let selectedRating = 0;
+      const starRating = document.getElementById('star-rating');
+      const ratingDisplay = document.getElementById('rating-display');
+      const ratingInput = document.getElementById('rating');
+      const stars = starRating.querySelectorAll('.star');
+
+      function updateStarDisplay(rating) {
+        stars.forEach((star, index) => {
+          const starNum = index + 1;
+          star.classList.remove('filled', 'half-filled');
+          
+          if (rating >= starNum) {
+            star.classList.add('filled');
+          } else if (rating >= starNum - 0.5) {
+            star.classList.add('half-filled');
+          }
+        });
+      }
+
+      // Hover effects
+      starRating.addEventListener('mouseover', (e) => {
+        const half = e.target.closest('.star-half');
+        if (half) {
+          const value = parseFloat(half.dataset.value);
+          updateStarDisplay(value);
+          ratingDisplay.textContent = `${value} star${value !== 1 ? 's' : ''}`;
+        }
+      });
+
+      starRating.addEventListener('mouseout', () => {
+        updateStarDisplay(selectedRating);
+        if (selectedRating > 0) {
+          ratingDisplay.textContent = `${selectedRating} star${selectedRating !== 1 ? 's' : ''}`;
+        } else {
+          ratingDisplay.textContent = 'Select a rating';
+        }
+      });
+
+      // Click to select
+      starRating.addEventListener('click', (e) => {
+        const half = e.target.closest('.star-half');
+        if (half) {
+          selectedRating = parseFloat(half.dataset.value);
+          ratingInput.value = selectedRating;
+          updateStarDisplay(selectedRating);
+          ratingDisplay.textContent = `${selectedRating} star${selectedRating !== 1 ? 's' : ''}`;
+        }
+      });
+
+      // Filter functionality
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      
+      function loadAndDisplayReviews() {
+        const reviewList = document.getElementById('review-list');
+        const storedReviews = JSON.parse(localStorage.getItem('hairStudioReviews') || '[]');
+        
+        // Clear existing reviews except hardcoded ones
+        const hardcodedReviews = reviewList.innerHTML;
+        
+        // Add stored reviews
+        storedReviews.forEach(review => {
+          const article = document.createElement('article');
+          article.className = 'rounded-3xl border border-rosewood/20 bg-rosewood/5 p-6 space-y-3';
+          article.dataset.stars = review.rating;
+          
+          const ratingText = review.rating % 1 === 0 ? `${review.rating} stars` : `${review.rating} stars`;
+          
+          article.innerHTML = `
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>${ratingText}</span>
+              <span>Recent</span>
+            </div>
+            <p class="text-lg text-rosewood/80">"${review.message}"</p>
+            <p class="text-sm uppercase tracking-[0.3em] text-rosewood/70">— ${review.name}</p>
+          `;
+          
+          reviewList.insertBefore(article, reviewList.firstChild);
+        });
+      }
+
+      loadAndDisplayReviews();
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.remove('bg-rosewood/10'));
+          btn.classList.add('bg-rosewood/10');
+
+          const reviews = document.querySelectorAll('#review-list article');
+          reviews.forEach((review) => {
+            const stars = Number(review.dataset.stars);
+            if (filter === 'all') {
+              review.classList.remove('hidden');
+            } else if (filter === '5') {
+              review.classList.toggle('hidden', stars < 5);
+            } else if (filter === '4') {
+              review.classList.toggle('hidden', stars < 4);
+            }
+          });
+        });
+      });
+
+      // Form submission
+      document.getElementById('review-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        
+        const name = document.getElementById('name').value.trim();
+        const rating = parseFloat(ratingInput.value);
+        const message = document.getElementById('message').value.trim();
+        
+        if (!name || !rating || !message) {
+          alert('Please fill in all fields and select a rating.');
+          return;
+        }
+        
+        if (rating < 0.5 || rating > 5) {
+          alert('Please select a valid rating.');
+          return;
+        }
+        
+        // Only store reviews with 4+ stars
+        if (rating >= 4) {
+          const review = {
+            id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+            name: name,
+            rating: rating,
+            message: message,
+            timestamp: Date.now()
+          };
+          
+          const reviews = JSON.parse(localStorage.getItem('hairStudioReviews') || '[]');
+          reviews.unshift(review);
+          localStorage.setItem('hairStudioReviews', JSON.stringify(reviews));
+          
+          alert('Thank you for your wonderful review! It will appear on the main page.');
+        } else {
+          alert('Thank you for your feedback! We appreciate all reviews.');
+        }
+        
+        // Reset form
+        document.getElementById('review-form').reset();
+        selectedRating = 0;
+        ratingInput.value = '';
+        updateStarDisplay(0);
+        ratingDisplay.textContent = 'Select a rating';
+        
+        // Reload reviews
+        location.reload();
+      });
+    </script>
+  </body>
+</html>

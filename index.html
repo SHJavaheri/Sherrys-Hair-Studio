@@ -32,6 +32,14 @@
       html {
         scroll-behavior: smooth;
       }
+      body {
+        scroll-snap-type: y proximity;
+        scroll-padding-top: 4.5rem;
+      }
+      section {
+        scroll-snap-align: start;
+        scroll-margin-top: 4rem;
+      }
     </style>
   </head>
   <body class="bg-latte text-rosewood antialiased">
@@ -41,8 +49,9 @@
         <span class="font-semibold">Sherry's Hair Studio</span>
         <div class="flex gap-6">
           <a href="#about" class="hover:text-latte transition">About</a>
+          <a href="#interior" class="hover:text-latte transition">Interior</a>
           <a href="#services" class="hover:text-latte transition">Services</a>
-          <a href="#testimonials" class="hover:text-latte transition">Testimonials</a>
+          <a href="#reviews" class="hover:text-latte transition">Reviews</a>
           <a href="#location" class="hover:text-latte transition">Location</a>
           <a href="#booking" class="hover:text-latte transition">Book</a>
         </div>
@@ -86,7 +95,7 @@
 
     <section
       id="about"
-      class="px-6 max-w-6xl mx-auto pt-16 pb-24 space-y-12"
+      class="px-6 max-w-6xl mx-auto pt-28 pb-32 space-y-12"
       data-reveal
     >
       <div class="space-y-4">
@@ -108,33 +117,33 @@
             Deeply caring, Sherry builds confidence through consultation, attentive hands, and thoughtful education.
             Her studio is a place where textures are honored, moods are mirrored, and the final reflection reveals
             someone who feels radiant from the roots to the soles of their shoes. She is passionate about using her
-            technical expertise to make each person feel luminous in their own skin—and her ultimate goal remains the
+            technical expertise to make each person feel luminous in their own skin, and her ultimate goal remains the
             same as the very first day: to help people walk out feeling surefooted in their own shoes.
           </p>
         </div>
 
         <div class="bg-white/10 rounded-[32px] border border-white/30 shadow-[0_25px_60px_rgba(123,63,97,0.25)] p-8 backdrop-blur">
           <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Bibliography</p>
-          <dl class="mt-6 space-y-6 text-white/90">
+          <dl class="mt-6 space-y-6 text-rosewood/90">
             <div>
               <dt class="text-sm tracking-[0.4em] uppercase text-rosewood/60">2002</dt>
-              <dd class="mt-1 text-lg font-semibold text-white">Coastal atelier graduate</dd>
-              <dd class="text-sm text-white/70">
+              <dd class="mt-1 text-lg font-semibold text-rosewood/90">Coastal atelier graduate</dd>
+              <dd class="text-sm text-rosewood/70">
                 Began an apprenticeship beneath mentors who emphasized precision and a poetic approach to movement.
               </dd>
             </div>
             <div>
               <dt class="text-sm tracking-[0.4em] uppercase text-rosewood/60">2012 &nbsp;•&nbsp; 2022</dt>
-              <dd class="mt-1 text-lg font-semibold text-white">Mastering the craft</dd>
-              <dd class="text-sm text-white/70">
+              <dd class="mt-1 text-lg font-semibold text-rosewood/90">Mastering the craft</dd>
+              <dd class="text-sm text-rosewood/70">
                 Eleven years shaping signature color stories and sculpted cuts, with an emphasis on listening to the
                 lifestyles clients bring into the chair.
               </dd>
             </div>
             <div>
               <dt class="text-sm tracking-[0.4em] uppercase text-rosewood/60">Today</dt>
-              <dd class="mt-1 text-lg font-semibold text-white">Family, legacy, care</dd>
-              <dd class="text-sm text-white/70">
+              <dd class="mt-1 text-lg font-semibold text-rosewood/90">Family, legacy, care</dd>
+              <dd class="text-sm text-rosewood/70">
                 Two brilliant children, a granddaughter who already insists on hugs, and a grandson on the way—Sherry
                 brings that same tenderness to each styling session and teams up with clients to make them feel boldly
                 confident.
@@ -145,7 +154,7 @@
       </div>
     </section>
 
-    <section id="interior" class="px-6 max-w-6xl mx-auto pt-16 space-y-8" data-reveal>
+    <section id="interior" class="px-6 max-w-6xl mx-auto pt-28 pb-28 space-y-8" data-reveal>
       <div class="space-y-3 max-w-3xl">
         <p class="text-sm uppercase tracking-[0.3em] text-rosewood/60">The space</p>
         <h2 class="text-3xl font-playfair text-rosewood">Light-filtered rooms, tactile wood, and soft textiles</h2>
@@ -167,61 +176,104 @@
       </div>
     </section>
 
-    <main class="max-w-6xl mx-auto px-6 py-16 space-y-24">
-      <section id="services" class="grid md:grid-cols-3 gap-8" data-reveal>
-        <div class="bg-white/80 rounded-3xl p-8 shadow floating border border-rosewood/20">
-          <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Signature Bliss</p>
-          <h2 class="text-2xl font-semibold mt-4">Tailored Cuts</h2>
-          <p class="text-sm text-rosewood/80 mt-3">
-            Precision layers, soft edges, and movement that frames your face. Every cut is personalized to your
-            lifestyle.
+    <main class="max-w-6xl mx-auto px-6 py-24 space-y-28">
+      <section id="services" class="space-y-12 py-20" data-reveal>
+        <div class="space-y-3 text-right ml-auto max-w-2xl">
+          <p class="text-sm uppercase tracking-[0.3em] text-rosewood/60">Services</p>
+          <h2 class="text-3xl font-playfair text-rosewood">
+            Elevated experiences for every moment
+          </h2>
+          <p class="text-rosewood/80">
+            From ritual cuts to luminous color stories, each service is intentionally paced so you can settle in and
+            leave feeling like yourself, only brighter.
           </p>
         </div>
-        <div class="bg-white/80 rounded-3xl p-8 shadow floating border border-rosewood/20">
-          <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Chromatic Poetry</p>
-          <h2 class="text-2xl font-semibold mt-4">Color Alchemy</h2>
-          <p class="text-sm text-rosewood/80 mt-3">
-            Soft balayage, pastel ombré, and luminous glossing. We blend pigments to create subtle drama and
-            embrace your natural tones.
-          </p>
-        </div>
-        <div class="bg-white/80 rounded-3xl p-8 shadow floating border border-rosewood/20">
-          <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Serene Rituals</p>
-          <h2 class="text-2xl font-semibold mt-4">Elevated Styling</h2>
-          <p class="text-sm text-rosewood/80 mt-3">
-            Polished waves, romantic updos, and effortless glam for every milestone. Finishing touches that stay
-            soft yet structured.
-          </p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white/80 rounded-3xl p-8 shadow floating border border-rosewood/20">
+            <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Signature Bliss</p>
+            <h2 class="text-2xl font-semibold mt-4">Tailored Cuts</h2>
+            <p class="text-sm text-rosewood/80 mt-3">
+              Precision layers, soft edges, and movement that frames your face. Every cut is personalized to your
+              lifestyle.
+            </p>
+          </div>
+          <div class="bg-white/80 rounded-3xl p-8 shadow floating border border-rosewood/20">
+            <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Chromatic Poetry</p>
+            <h2 class="text-2xl font-semibold mt-4">Color Alchemy</h2>
+            <p class="text-sm text-rosewood/80 mt-3">
+              Soft balayage, pastel ombré, and luminous glossing. We blend pigments to create subtle drama and
+              embrace your natural tones.
+            </p>
+          </div>
+          <div class="bg-white/80 rounded-3xl p-8 shadow floating border border-rosewood/20">
+            <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Serene Rituals</p>
+            <h2 class="text-2xl font-semibold mt-4">Elevated Styling</h2>
+            <p class="text-sm text-rosewood/80 mt-3">
+              Polished waves, romantic updos, and effortless glam for every milestone. Finishing touches that stay
+              soft yet structured.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section id="testimonials" class="space-y-10" data-reveal>
-        <div class="flex items-center justify-between">
+      <section id="reviews" class="space-y-10 py-20" data-reveal>
+        <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="text-sm uppercase tracking-[0.3em] text-rosewood/60">Client Love</p>
+            <p class="text-sm uppercase tracking-[0.3em] text-rosewood/60">Reviews</p>
             <h3 class="text-3xl font-playfair">Gentle, attentive styling that feels like therapy.</h3>
+            <p class="text-xs uppercase tracking-[0.3em] text-rosewood/60 mt-2">Showing the three most recent reflections</p>
           </div>
-          <div class="text-sm text-rosewood/60">
-            5-star serenity<br />Since 2016
-          </div>
+          <a
+            href="leave-review.html"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-rosewood/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-rosewood transition hover:border-white"
+          >
+            Leave a review
+          </a>
         </div>
         <div class="grid md:grid-cols-3 gap-8">
-          <article class="bg-white/90 rounded-3xl p-6 shadow floating border border-rosewood/10 space-y-4">
+          <article
+            class="bg-white/90 rounded-3xl p-6 shadow floating border border-rosewood/10 space-y-4"
+            data-stars="5"
+          >
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>5 stars</span>
+              <span>Fresh</span>
+            </div>
             <p class="text-lg text-rosewood/80">“Every visit feels like a mini retreat. My hair finally matches how I feel inside.”</p>
             <p class="text-sm uppercase tracking-[0.3em]">— Aria</p>
           </article>
-          <article class="bg-white/90 rounded-3xl p-6 shadow floating border border-rosewood/10 space-y-4">
+          <article
+            class="bg-white/90 rounded-3xl p-6 shadow floating border border-rosewood/10 space-y-4"
+            data-stars="5"
+          >
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>5 stars</span>
+              <span>Trusted</span>
+            </div>
             <p class="text-lg text-rosewood/80">“Soft, dimensional color that lasts. She listens before she touches a strand.”</p>
             <p class="text-sm uppercase tracking-[0.3em]">— Marisol</p>
           </article>
-          <article class="bg-white/90 rounded-3xl p-6 shadow floating border border-rosewood/10 space-y-4">
+          <article
+            class="bg-white/90 rounded-3xl p-6 shadow floating border border-rosewood/10 space-y-4"
+            data-stars="4"
+          >
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>4 stars</span>
+              <span>Favorite</span>
+            </div>
             <p class="text-lg text-rosewood/80">“Booking is effortless and the vibe is always romantic. My go-to stylist.”</p>
             <p class="text-sm uppercase tracking-[0.3em]">— Delilah</p>
           </article>
         </div>
       </section>
 
-      <section id="location" class="bg-white/80 rounded-[40px] p-10 shadow-[0_20px_60px_rgba(123,63,97,0.15)]" data-reveal>
+      <section
+        id="location"
+        class="bg-white/80 rounded-[40px] px-10 py-12 shadow-[0_20px_60px_rgba(123,63,97,0.15)]"
+        data-reveal
+      >
         <div class="grid md:grid-cols-2 gap-10 items-center">
           <div class="space-y-4">
             <p class="text-sm uppercase tracking-[0.4em] text-rosewood/70">Location</p>
@@ -244,7 +296,11 @@
         </div>
       </section>
 
-      <section id="booking" class="bg-rosewood text-white rounded-[40px] p-10 shadow-[0_20px_60px_rgba(123,63,97,0.35)]" data-reveal>
+      <section
+        id="booking"
+        class="bg-rosewood text-white rounded-[40px] px-10 py-16 shadow-[0_20px_60px_rgba(123,63,97,0.35)]"
+        data-reveal
+      >
         <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div class="max-w-2xl space-y-4">
             <p class="text-sm uppercase tracking-[0.4em] text-white/70">Appointment Concierge</p>
@@ -253,6 +309,32 @@
               Choose the date and time that suits you directly from the Google Calendar schedule. Times are updated in
               real time, so you can secure the session that matches your rhythm in just a few clicks.
             </p>
+            <div class="rounded-3xl border border-white/20 bg-white/10 p-6 text-sm text-white/90">
+              <p class="text-xs uppercase tracking-[0.4em] text-white/60">Salon Hours</p>
+              <div class="mt-3 space-y-2">
+                <div class="flex items-center justify-between text-sm text-white">
+                  <span class="font-semibold">Monday</span>
+                  <span class="text-white/70">Closed</span>
+                </div>
+                <div class="flex items-center justify-between text-sm text-white">
+                  <span class="font-semibold">Tue – Thu</span>
+                  <span class="text-white/70">9:00 AM – 7:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between text-sm text-white">
+                  <span class="font-semibold">Friday</span>
+                  <span class="text-white/70">9:00 AM – 8:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between text-sm text-white">
+                  <span class="font-semibold">Saturday</span>
+                  <span class="text-white/70">10:00 AM – 6:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between text-sm text-white">
+                  <span class="font-semibold">Sunday</span>
+                  <span class="text-white/70">10:00 AM – 4:00 PM</span>
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-white/60">Hours are placeholders—new ones arrive with the next update.</p>
+            </div>
           </div>
           <div>
             <a
@@ -275,12 +357,56 @@
   </div>
 
   <script>
+    // Load reviews from localStorage
+    function loadReviews() {
+      const reviewsContainer = document.querySelector('#reviews .grid');
+      if (!reviewsContainer) return;
+      
+      const storedReviews = JSON.parse(localStorage.getItem('hairStudioReviews') || '[]');
+      
+      // Filter for 4+ stars and get top 3 most recent
+      const topReviews = storedReviews
+        .filter(review => review.rating >= 4)
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 3);
+      
+      // If we have stored reviews, replace the hardcoded ones
+      if (topReviews.length > 0) {
+        reviewsContainer.innerHTML = '';
+        
+        topReviews.forEach(review => {
+          const article = document.createElement('article');
+          article.className = 'bg-white/90 rounded-3xl p-6 shadow floating border border-rosewood/10 space-y-4';
+          article.dataset.stars = review.rating;
+          
+          const ratingText = review.rating % 1 === 0 ? `${review.rating} stars` : `${review.rating} stars`;
+          const badge = review.rating >= 5 ? 'Perfect' : review.rating >= 4.5 ? 'Excellent' : 'Great';
+          
+          article.innerHTML = `
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-rosewood/60">
+              <span>${ratingText}</span>
+              <span>${badge}</span>
+            </div>
+            <p class="text-lg text-rosewood/80">"${review.message}"</p>
+            <p class="text-sm uppercase tracking-[0.3em]">— ${review.name}</p>
+          `;
+          
+          reviewsContainer.appendChild(article);
+        });
+      }
+    }
+    
+    // Load reviews on page load
+    loadReviews();
+
     const revealElements = document.querySelectorAll('[data-reveal]');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('animate-reveal');
+          } else {
+            entry.target.classList.remove('animate-reveal');
           }
         });
       },
